@@ -1,13 +1,13 @@
-public with sharing class AutoRejectApprovalProcess {
+public without sharing class AutoRejectApprovalProcess {
     @InvocableMethod(label='Auto Reject Approval Process' description='Rejects approval processes for given record Ids')
     public static void autoReject(List<Id> recordIds) {
+        System.debug('++++recordIds: ' + recordIds);
         if (!recordIds.isEmpty()) {
             List<ProcessInstanceWorkitem> workItems = [
-                SELECT Id, ProcessInstance.TargetObjectId
+                SELECT Id, ProcessInstance.TargetObjectId, ProcessInstance.Status
                 FROM ProcessInstanceWorkitem
-                WHERE ProcessInstance.TargetObjectId IN :recordIds
             ];
-    
+            System.debug('workItems: ' + workItems);
             List<Approval.ProcessWorkitemRequest> requests = new List<Approval.ProcessWorkitemRequest>();
     
             for (ProcessInstanceWorkitem objWorkItem : workItems) {
